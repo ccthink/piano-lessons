@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piano Lessons — Rhythm Dojo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>🎹 Piano Lessons: Rhythm Dojo</h1>
+        <p>
+          Learn note names, train your ears, and survive progressively harder mini-lessons.
+          Tap your keyboard (<strong>A W S E D F T G Y H U J K</strong>) or click the keys.
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <h2>Lesson Control</h2>
+        <div class="row">
+          <label for="tempo">Tempo: <span id="tempoValue">88</span> BPM</label>
+          <input id="tempo" type="range" min="50" max="160" value="88" />
+        </div>
+        <div class="row buttons">
+          <button id="startBtn">Start Lesson</button>
+          <button id="replayBtn" disabled>Replay Pattern</button>
+          <button id="hintBtn" disabled>Hint</button>
+        </div>
+        <div class="stats">
+          <span>Level: <strong id="level">1</strong></span>
+          <span>Streak: <strong id="streak">0</strong></span>
+          <span>Score: <strong id="score">0</strong></span>
+        </div>
+      </section>
+
+      <section class="panel coach">
+        <h2>Coach</h2>
+        <p id="coachText">Press <strong>Start Lesson</strong> to begin your first call-and-response drill.</p>
+        <ol id="history"></ol>
+      </section>
+
+      <section class="keyboard-wrap panel">
+        <h2>Keyboard</h2>
+        <div id="keyboard" class="keyboard" aria-label="Virtual Piano Keyboard"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
