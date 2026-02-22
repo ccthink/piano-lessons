@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1020;
+  --panel: #171a2f;
+  --panel-2: #1f2440;
+  --accent: #7ef9ff;
+  --accent-2: #ffb367;
+  --text: #f4f7ff;
+  --muted: #a4aacd;
+  --good: #89ff91;
+  --bad: #ff8888;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1a1f3c, var(--bg) 50%);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+header h1 { margin-bottom: .3rem; }
+header p { color: var(--muted); margin-top: 0; }
+
+.panel {
+  background: linear-gradient(165deg, var(--panel), var(--panel-2));
+  border: 1px solid #2f355a;
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.controls .row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.controls .buttons button {
+  border: 0;
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #0f1325;
+  background: var(--accent);
+}
+.controls .buttons button:disabled { opacity: .45; cursor: not-allowed; }
+
+.stats { display: flex; gap: 1rem; margin-top: .8rem; color: var(--muted); }
+
+.coach p { margin-top: 0; }
+#history {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: .35rem;
+  color: var(--muted);
+  max-height: 140px;
+  overflow: auto;
+}
+
+.keyboard-wrap h2 { margin-top: 0; }
+.keyboard {
+  position: relative;
+  display: flex;
+  height: 240px;
+  user-select: none;
+}
+
+.key {
+  border: 1px solid #2f355a;
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  font-weight: 700;
+  padding-bottom: .5rem;
+  cursor: pointer;
+}
+.key.white {
+  width: 72px;
+  background: #f7f8ff;
+  color: #1f2440;
+  margin-right: 2px;
+}
+.key.black {
+  position: absolute;
+  width: 44px;
+  height: 150px;
+  background: #0f1325;
+  color: #f7f8ff;
+  z-index: 2;
+}
+
+.key.active {
+  box-shadow: inset 0 0 0 3px var(--accent-2), 0 0 20px #ffb36780;
+  transform: translateY(1px);
+}
+.key.correct { box-shadow: inset 0 0 0 3px var(--good); }
+.key.wrong { box-shadow: inset 0 0 0 3px var(--bad); }
+
+@media (max-width: 760px) {
+  .keyboard { transform: scale(.85); transform-origin: left top; height: 205px; }
+  .key.white { width: 62px; }
+}
